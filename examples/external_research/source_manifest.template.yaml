@@ -1,0 +1,16 @@
+schema_version: "0.1-template"
+benchmark_name: "calmdxbench"
+status: "intake not authorized"
+source_id: "TBD"
+canonical_url: "TBD"
+pinned_revision: "TBD - required before intake"
+reported_license: "TBD"
+license_evidence_url: "TBD"
+allowed_files: []
+excluded_files: []
+record_limit: 100
+local_cache_only: true
+raw_rows_may_be_committed: false
+notes:
+  - "This template contains no external data."
+  - "A completed audit and project-owner authorization are required."

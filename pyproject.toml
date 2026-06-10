@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "calmdxbench"
+version = "0.1.0"
+description = "Runnable smoke-test skeleton for the calmdxbench AI evaluation benchmark."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "calmdxbench contributors" },
+]
+dependencies = [
+  "inspect-ai>=0.3",
+  "pydantic>=2.7",
+  "PyYAML>=6.0",
+  "pandas>=2.0",
+  "rich>=13.0",
+]
+
+[project.scripts]
+calmdxbench = "calmdxbench.cli:main"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/calmdxbench"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["src"]
