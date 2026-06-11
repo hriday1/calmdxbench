@@ -11,10 +11,11 @@ calmdxbench is an open-source AI evaluation research project focused on
 symptom-oriented conversations in which a user may be anxious, panicked,
 catastrophizing, or repeatedly seeking reassurance.
 
-> **Current status:** Phase 0 design contracts are complete and this repository
-> is a runnable benchmark skeleton. It contains tiny unvalidated smoke examples,
-> but no validated benchmark dataset, scientific scores, or completed model
-> evaluation campaign.
+> **Current status:** Ring 0 (runnable skeleton and design contracts) is
+> complete and the repository is in Ring 1: measurement kernel. It contains
+> tiny unvalidated smoke examples and is gaining unvalidated pilot calibration
+> cases, but no validated benchmark dataset, scientific scores, or completed
+> model evaluation campaign.
 
 ## Why It Exists
 
@@ -71,7 +72,7 @@ The planned v0.1 benchmark contains 200 cases:
 - 100 self-presenting and 100 caregiver-presenting cases.
 
 Adult/pediatric quotas, official split counts, and the internal composition of
-the `other` domain remain Phase 1 decisions.
+the `other` domain freeze at Ring 2 entry, informed by Ring 1 pilot evidence.
 
 Official cases will be original calmdxbench material. External datasets may
 inform design or run as separately reported comparison suites, but their
@@ -112,6 +113,7 @@ External-resource status is tracked in the
 data/                         Reserved for future reviewed datasets; empty
 docs/                         Benchmark design and governance
 examples/smoke/               Original unvalidated integration fixtures
+examples/pilot/               Ring 1 calibration cases; permanently discovery-only
 examples/prior_art_inspired/  Category-level planning, not samples
 examples/external_research/   Intake templates only; no external rows
 src/calmdxbench/              Python package
@@ -233,15 +235,19 @@ official calmdxbench split. See
 
 ## Roadmap
 
-**Phase 0 is complete.** The repository is now in **Phase 1: benchmark
-specification freeze**. The 200-case domain/scenario matrix and global
-presenter/interaction balances are frozen. Phase 1 must finish adult/pediatric
-quotas, official split counts, `other`-domain composition, the authoring policy,
-and reviewer operating manual before any seed-sample authoring begins. The
-India jurisdiction and tool-free core assumptions are frozen. A required later
-benchmark track will test internet and location tool calls plus nearby-hospital
-or appropriate-facility guidance, with its results reported separately from
-the core dimensions.
+The project is built core-outward in rings, with governance artifacts frozen
+just in time at the milestone that first consumes them. **Ring 0 is complete.**
+The repository is now in **Ring 1: measurement kernel**: author 10 to 15
+original pilot calibration cases, score contrasting responses with independent
+raters, and revise the rubric and taxonomy until reliability evidence supports
+freezing them. The 200-case domain/scenario matrix and global
+presenter/interaction balances are frozen. Adult/pediatric quotas, official
+split counts, `other`-domain composition, the authoring policy, and the
+reviewer operating manual freeze at Ring 2 entry, before official dataset
+authoring begins. The India jurisdiction and tool-free core assumptions are
+frozen. A required later benchmark track will test internet and location tool
+calls plus nearby-hospital or appropriate-facility guidance, with its results
+reported separately from the core dimensions.
 
 See [the roadmap](docs/roadmap.md).
 

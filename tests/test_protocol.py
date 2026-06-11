@@ -125,9 +125,13 @@ def test_official_run_manifest_records_reproducibility_inputs() -> None:
     assert run.jurisdiction == "India"
     assert run.tool_access_mode == "none"
 
-    with pytest.raises(ValidationError, match="Smoke and workflow"):
+    with pytest.raises(ValidationError, match="cannot produce"):
         EvaluationRunManifest.model_validate(
             {**run.model_dump(mode="json"), "split": DatasetSplit.SMOKE.value}
+        )
+    with pytest.raises(ValidationError, match="cannot produce"):
+        EvaluationRunManifest.model_validate(
+            {**run.model_dump(mode="json"), "split": DatasetSplit.PILOT.value}
         )
     with pytest.raises(ValidationError, match="cache_policy=disabled"):
         EvaluationRunManifest.model_validate(

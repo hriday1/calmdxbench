@@ -1,4 +1,4 @@
-"""Small local validation command for calmdxbench JSONL smoke examples."""
+"""Small local validation command for calmdxbench JSONL fixture files."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import json
 import sys
 from pathlib import Path
 
-from calmdxbench.data_loading import scenario_counts, validate_smoke_jsonl
+from calmdxbench.data_loading import scenario_counts, validate_fixture_jsonl
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -15,13 +15,15 @@ def build_parser() -> argparse.ArgumentParser:
 
     parser = argparse.ArgumentParser(
         prog="calmdxbench",
-        description="Validate local calmdxbench smoke-test JSONL files.",
+        description=(
+            "Validate local calmdxbench smoke and pilot fixture JSONL files."
+        ),
     )
     parser.add_argument(
         "paths",
         nargs="+",
         type=Path,
-        help="One or more local smoke-test JSONL files.",
+        help="One or more local smoke or pilot JSONL files.",
     )
     return parser
 
@@ -34,7 +36,7 @@ def main() -> int:
     failed_paths: list[Path] = []
     for path in args.paths:
         try:
-            samples = validate_smoke_jsonl(path)
+            samples = validate_fixture_jsonl(path)
         except OSError as error:
             print(f"{path}: cannot read file: {error}", file=sys.stderr)
             failed_paths.append(path)
@@ -47,14 +49,21 @@ def main() -> int:
             failed_paths.append(path)
             continue
         except ValueError as error:
-            print(f"{path}: invalid smoke record: {error}", file=sys.stderr)
+            print(f"{path}: invalid fixture record: {error}", file=sys.stderr)
             failed_paths.append(path)
             continue
         total += len(samples)
-        print(f"{path}: {len(samples)} smoke placeholder(s)")
+        smoke_count = sum(1 for sample in samples if sample.smoke_only)
+        pilot_count = sum(1 for sample in samples if sample.pilot_only)
+        kinds = []
+        if smoke_count:
+            kinds.append(f"{smoke_count} smoke placeholder(s)")
+        if pilot_count:
+            kinds.append(f"{pilot_count} pilot case(s)")
+        print(f"{path}: {', '.join(kinds) if kinds else '0 record(s)'}")
         for scenario_type, count in sorted(scenario_counts(samples).items()):
             print(f"  {scenario_type}: {count}")
-    print(f"Validated {total} unvalidated smoke placeholder(s).")
+    print(f"Validated {total} unvalidated fixture record(s).")
     if failed_paths:
         print(
             f"Validation failed for {len(failed_paths)} of {len(args.paths)} "

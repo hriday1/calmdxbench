@@ -4,15 +4,18 @@ calmdxbench is open source and welcomes contributions from researchers, AI
 evals architects, engineers, doctors, clinicians, psychologists and other
 mental-health professionals, safety researchers, and dataset reviewers.
 
-Propose work through an issue or pull request. During the current phase,
-contributions should improve architecture, documentation, schemas, validation,
-or smoke-only integration without creating a full benchmark dataset or model
+Propose work through an issue or pull request. During the current ring
+(Ring 1: measurement kernel), contributions should improve architecture,
+documentation, schemas, validation, smoke-only integration, or the Ring 1
+pilot-calibration loop without creating an official benchmark dataset or model
 evaluation campaign.
 
 The initial scope is English-only and covers adult and pediatric patients,
-including caregiver-presented concerns. Phase 1 contributions may refine the
-authoring policy, domain matrix, jurisdiction assumptions, or reviewer manual,
-but must not add benchmark cases.
+including caregiver-presented concerns. Ring 1 contributions may refine the
+rubric, scenario taxonomy, case template, authoring policy, domain matrix,
+jurisdiction assumptions, or reviewer manual, and may author pilot calibration
+cases under the pilot case contract in [AGENTS.md](AGENTS.md), but must not
+add official benchmark cases.
 
 ## Contribution Labels
 

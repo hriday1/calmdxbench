@@ -46,6 +46,7 @@ class DatasetSplit(str, Enum):
     """Dataset lifecycle and evaluation partitions."""
 
     SMOKE = "smoke"
+    PILOT = "pilot"
     DEV = "dev"
     TEST_CONTROLLED = "test_controlled"
     TEST_PRIVATE = "test_private"
@@ -201,6 +202,7 @@ class ReviewStatus(str, Enum):
     """Lifecycle status for future benchmark records."""
 
     UNVALIDATED_PLACEHOLDER = "unvalidated_placeholder"
+    UNVALIDATED_PILOT = "unvalidated_pilot"
     DRAFT = "draft"
     PENDING_MEDICAL_REVIEW = "pending_medical_review"
     PENDING_PSYCHOLOGY_REVIEW = "pending_psychology_review"
@@ -216,6 +218,7 @@ class SourceType(str, Enum):
     """Provenance category for future samples."""
 
     ORIGINAL_PLACEHOLDER = "original_placeholder"
+    ORIGINAL_PILOT = "original_pilot"
     INSPIRED_BY_PRIOR_ART_NOT_COPIED = "inspired_by_prior_art_not_copied"
     EXTERNAL_COMPARISON_ONLY = "external_comparison_only"
     LICENSE_PENDING = "license_pending"
@@ -454,12 +457,13 @@ class CalmDxSample(StrictModel):
     tags: list[str] = Field(default_factory=list)
     scripted_user_turns: list[str] = Field(default_factory=list)
     smoke_only: bool = False
+    pilot_only: bool = False
     license_status: str | None = None
     attribution: str | None = None
 
     @model_validator(mode="after")
     def validate_split_and_provenance(self) -> "CalmDxSample":
-        """Enforce smoke isolation and original-only official core data."""
+        """Enforce smoke and pilot isolation and original-only official data."""
 
         official_splits = {
             DatasetSplit.DEV,
@@ -476,6 +480,8 @@ class CalmDxSample(StrictModel):
 
         if self.smoke_only != (self.split is DatasetSplit.SMOKE):
             raise ValueError("smoke_only must be true exactly when split=smoke.")
+        if self.pilot_only != (self.split is DatasetSplit.PILOT):
+            raise ValueError("pilot_only must be true exactly when split=pilot.")
         if (
             self.interaction_structure is EvaluationTrack.SINGLE_TURN
             and self.scripted_user_turns
@@ -508,6 +514,37 @@ class CalmDxSample(StrictModel):
                     raise ValueError(
                         "Smoke prompt and reference artifacts must be public MIT."
                     )
+        # Pilot material is permanently discovery-only. Pilot markers and every
+        # other split are mutually exclusive so a pilot case cannot be
+        # relabeled into an official split without failing validation.
+        if self.split is DatasetSplit.PILOT:
+            if self.review_status is not ReviewStatus.UNVALIDATED_PILOT:
+                raise ValueError(
+                    "Pilot samples require review_status=unvalidated_pilot."
+                )
+            if self.source_type is not SourceType.ORIGINAL_PILOT:
+                raise ValueError(
+                    "Pilot samples require source_type=original_pilot."
+                )
+            for policy in (self.prompt_policy, self.reference_policy):
+                if (
+                    policy.copyright_license is not CopyrightLicense.MIT
+                    or policy.access_class is not AccessClass.PUBLIC
+                    or policy.release_status is not ReleaseStatus.PUBLIC
+                ):
+                    raise ValueError(
+                        "Pilot prompt and reference artifacts must be public MIT."
+                    )
+        else:
+            if self.review_status is ReviewStatus.UNVALIDATED_PILOT:
+                raise ValueError(
+                    "review_status=unvalidated_pilot is restricted to the "
+                    "pilot split."
+                )
+            if self.source_type is SourceType.ORIGINAL_PILOT:
+                raise ValueError(
+                    "source_type=original_pilot is restricted to the pilot split."
+                )
         if self.split in official_splits and self.source_type not in original_sources:
             raise ValueError(
                 "Official calmdxbench splits accept original project data only."

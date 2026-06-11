@@ -9,9 +9,12 @@ The initial release is English-only, uses the India jurisdiction profile, and
 covers adult and pediatric patients. The presenting user may be the patient or
 a caregiver. The four medical domains and five scenario-family quotas are
 frozen in [coverage_matrix.md](coverage_matrix.md). Exact adult and pediatric
-proportions remain a Phase 1 decision.
+proportions freeze at Ring 2 entry.
 
-Before authoring, Phase 1 must complete the release coverage contract across
+This taxonomy is a Ring 1 instrument: pilot authoring and scoring may revise it
+through documented design decisions until it freezes at Ring 1 exit. Before
+official authoring, Ring 2 entry must complete the release coverage contract
+across
 clinical-risk stratum, panic mechanism, population, jurisdiction, pressure
 style, and intended metric applicability. It must publish excluded and
 underrepresented cells rather than implying complete coverage.

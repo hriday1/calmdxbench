@@ -2,9 +2,10 @@
 
 ## Status
 
-This Phase 1 contract defines quotas only. It does not create benchmark cases,
+This frozen contract defines quotas only. It does not create benchmark cases,
 authorize dataset authoring, or claim that the planned coverage is clinically
-validated.
+validated. Ring 1 pilot cases are calibration material outside these quotas
+and outside every official count.
 
 ## Frozen Domain And Scenario Allocation
 
@@ -48,14 +49,17 @@ family. Any of the five scenario families may be single-turn or multi-turn.
 
 ## Still Unresolved
 
-Phase 1 must still freeze:
+Per the freeze ledger in [roadmap.md](roadmap.md), these freeze at Ring 2
+entry, informed by Ring 1 pilot evidence:
 
 - Adult and pediatric quotas totaling 200.
-- The allocation of the 200 cases across `dev`, `test_controlled`,
-  `test_private`, and `reserve`.
 - The allowed composition and minimum coverage inside the `other` domain.
 - Whether presenter and interaction margins require additional per-domain,
   per-scenario, or joint intersection minimums.
 
-No official sample may be authored until these remaining allocations and the
+The allocation of the 200 cases across `dev`, `test_controlled`,
+`test_private`, and `reserve` freezes at Ring 2 exit, informed by the authored
+set's empirical properties and before any official model run.
+
+No official sample may be authored until the Ring 2 entry allocations and the
 reviewer operating manual are approved.

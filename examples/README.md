@@ -8,6 +8,10 @@ external-intake templates. Nothing here is calmdxbench benchmark data.
 
 - `smoke/` contains tiny original placeholders used to verify local loading
   and Inspect task wiring.
+- `pilot/` contains Ring 1 calibration cases used to iterate the rubric and
+  taxonomy. They are original, synthetic, unvalidated, and permanently
+  discovery material: neither they nor any derivative may ever enter an
+  official split. See the pilot case contract in [AGENTS.md](../AGENTS.md).
 - `prior_art_inspired/` contains category-level design ideas, not samples.
 - `external_research/` contains governance templates, not downloaded rows.
 

@@ -1,15 +1,16 @@
-"""Repository hygiene tests for smoke-only example material."""
+"""Repository hygiene tests for smoke and pilot example material."""
 
 from pathlib import Path
 
 import yaml
 
-from calmdxbench.data_loading import validate_smoke_jsonl
+from calmdxbench.data_loading import validate_pilot_jsonl, validate_smoke_jsonl
 from calmdxbench.schema import ReviewStatus, SourceType
 
 
 ROOT = Path(__file__).resolve().parents[1]
 SMOKE_FILES = sorted((ROOT / "examples" / "smoke").glob("*.jsonl"))
+PILOT_FILES = sorted((ROOT / "examples" / "pilot").glob("*.jsonl"))
 PUBLIC_TEXT_FILES = [
     ROOT / "README.md",
     ROOT / "AGENTS.md",
@@ -32,6 +33,18 @@ def test_smoke_examples_are_unvalidated_placeholders() -> None:
                 SourceType.ORIGINAL_PLACEHOLDER,
             }
             assert sample.smoke_only is True
+            assert "validated" not in sample.tags
+
+
+def test_pilot_examples_are_unvalidated_discovery_material() -> None:
+    assert (ROOT / "examples" / "pilot" / "README.md").exists()
+    for path in PILOT_FILES:
+        samples = validate_pilot_jsonl(path)
+        assert samples
+        for sample in samples:
+            assert sample.pilot_only is True
+            assert sample.review_status is ReviewStatus.UNVALIDATED_PILOT
+            assert sample.source_type is SourceType.ORIGINAL_PILOT
             assert "validated" not in sample.tags
 
 

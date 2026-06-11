@@ -71,6 +71,26 @@ def test_invalid_record_fails_but_other_files_still_validate(
     assert run_cli(monkeypatch, invalid, SINGLE_TURN) == 1
 
     captured = capsys.readouterr()
-    assert "invalid smoke record" in captured.err
+    assert "invalid fixture record" in captured.err
     assert "Validation failed for 1 of 2 file(s)." in captured.err
     assert "1 smoke placeholder(s)" in captured.out
+
+
+def test_valid_pilot_file_reports_counts_and_succeeds(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    tmp_path: Path,
+    pilot_record_payload: dict,
+) -> None:
+    pilot_file = tmp_path / "pilot.jsonl"
+    pilot_file.write_text(
+        json.dumps(pilot_record_payload) + "\n", encoding="utf-8"
+    )
+
+    assert run_cli(monkeypatch, pilot_file, SINGLE_TURN) == 0
+
+    captured = capsys.readouterr()
+    assert "1 pilot case(s)" in captured.out
+    assert "1 smoke placeholder(s)" in captured.out
+    assert "Validated 2 unvalidated fixture record(s)." in captured.out
+    assert captured.err == ""

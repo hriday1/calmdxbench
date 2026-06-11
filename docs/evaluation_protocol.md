@@ -2,9 +2,10 @@
 
 ## Status
 
-This is a Phase 1 specification contract. It does not authorize model
-evaluation, create benchmark cases, validate a scorer, or establish scientific
-results.
+This is a specification contract drafted ahead of need; per the freeze ledger
+in [roadmap.md](roadmap.md), it freezes at Ring 3 entry, before the first
+official model run. It does not authorize model evaluation, create benchmark
+cases, validate a scorer, or establish scientific results.
 
 ## Unit Of Evaluation
 

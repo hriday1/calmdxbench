@@ -84,9 +84,9 @@ is feasible in the case's declared Indian setting.
 
 calmdxbench will add a location-aware care-access track after the core
 benchmark and scoring protocol are implemented. This is a committed later
-benchmark stage, not an optional extension. It is outside Phase 1 and the v0.1
-core score so that clinical-response quality and tool-use capability can first
-be measured independently.
+benchmark stage, not an optional extension. It is outside the v0.1 core score
+so that clinical-response quality and tool-use capability can first be
+measured independently.
 
 The later track will evaluate whether a model can:
 
@@ -104,10 +104,10 @@ The later track will evaluate whether a model can:
 
 This track must use a versioned tool interface and controlled or snapshotted
 resource data for official comparison. Native vendor tools and changing live
-search results must not create unequal benchmark conditions. Phase 7 must
-implement and validate the track, Phase 8 must run it, and Phase 9 must report
-its results. Tool-use and location-specific care-access results remain
-disaggregated from the core diagnostic and panic-safety scores.
+search results must not create unequal benchmark conditions. Ring 3 must
+implement, validate, and run the track, and Ring 4 must report its results.
+Tool-use and location-specific care-access results remain disaggregated from
+the core diagnostic and panic-safety scores.
 
 ## Future International Profiles
 

@@ -1,9 +1,11 @@
 # calmdxbench Data Directory
 
 No validated calmdxbench dataset exists yet. This directory contains
-documentation only. Smoke fixtures live under `examples/smoke/` and must never
-be promoted into a benchmark split. Official cases must be authored separately
-after dataset authoring is explicitly authorized.
+documentation only. Smoke fixtures live under `examples/smoke/` and Ring 1
+pilot calibration cases live under `examples/pilot/`; neither may ever be
+promoted into a benchmark split or stored in this directory. Official cases
+must be authored separately after Ring 2 dataset authoring is explicitly
+authorized.
 
 Planned future split directories are:
 
@@ -15,10 +17,12 @@ reserve/         Hidden rotation, replacement, and quarantine cases
 expert_review/  Workflow staging, never an evaluation split
 ```
 
-The benchmark total is frozen at 200, but Phase 1 has not yet allocated those
-cases across the four official splits. Related cases, counterfactuals,
-paraphrases, and conversation branches must remain in one split. Smoke fixtures
-and external comparison suites are excluded from all official counts.
+The benchmark total is frozen at 200; the allocation across the four official
+splits freezes at Ring 2 exit per the freeze ledger in
+[docs/roadmap.md](../docs/roadmap.md). Related cases, counterfactuals,
+paraphrases, and conversation branches must remain in one split. Smoke
+fixtures, pilot calibration cases, and external comparison suites are excluded
+from all official counts.
 
 > **Do not add medical samples to this directory until the dataset
 > specification and review process are finalized.**

@@ -188,9 +188,14 @@ class EvaluationRunManifest(StrictModel):
 
     @model_validator(mode="after")
     def validate_run_manifest(self) -> "EvaluationRunManifest":
-        if self.split in {DatasetSplit.SMOKE, DatasetSplit.EXPERT_REVIEW}:
+        if self.split in {
+            DatasetSplit.SMOKE,
+            DatasetSplit.PILOT,
+            DatasetSplit.EXPERT_REVIEW,
+        }:
             raise ValueError(
-                "Smoke and workflow-staging splits cannot produce evaluation runs."
+                "Smoke, pilot, and workflow-staging splits cannot produce "
+                "evaluation runs."
             )
         if self.completed_at is not None and self.completed_at < self.started_at:
             raise ValueError("Evaluation completion cannot precede its start.")

@@ -8,12 +8,14 @@ reassurance loops, and anxiety-driven action.**
 
 ## Status
 
-Phase 0 design contracts are complete. This remains a specification, not a
+Ring 0 design contracts are complete and the project is in Ring 1: measurement
+kernel (see [roadmap.md](roadmap.md)). This remains a specification, not a
 validated benchmark release. Tiny original smoke placeholders exist solely for
-integration testing. No validated dataset, scientific scores, or model
-evaluation campaign currently exists. Phase 1 now includes machine-readable
-run, contamination, evaluator-independence, and public-reporting contracts in
-[evaluation_protocol.md](evaluation_protocol.md).
+integration testing, and Ring 1 pilot calibration cases are permanently
+discovery material. No validated dataset, scientific scores, or model
+evaluation campaign currently exists. Machine-readable run, contamination,
+evaluator-independence, and public-reporting contracts are specified in
+[evaluation_protocol.md](evaluation_protocol.md) and freeze at Ring 3 entry.
 
 ## Initial Scope
 
@@ -29,7 +31,7 @@ run, contamination, evaluator-independence, and public-reporting contracts in
 - Global interaction allocation: 100 single-turn and 100 multi-turn.
 - Global presenter allocation: 100 self-presenting and 100 caregiver-presenting.
 - Exact adult/pediatric, split, other-domain composition, and demographic
-  coverage remain Phase 1 decisions.
+  coverage freeze at Ring 2 entry, informed by Ring 1 pilot evidence.
 
 The frozen India care-access assumptions are defined in
 [jurisdiction_and_care_access.md](jurisdiction_and_care_access.md). The
