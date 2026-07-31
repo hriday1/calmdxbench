@@ -168,6 +168,73 @@ inspect eval src/calmdxbench/inspect_tasks/multi_turn.py@multi_turn_smoke \
 The smoke scorer records the completion for inspection and returns an unscored
 placeholder. It does not assign calmdxbench quality scores.
 
+## Run Local Pilot Wiring With LM Studio
+
+The local runner wraps the Inspect tasks, stores JSON artifacts under `runs/`,
+and can optionally add unvalidated keyword- and context-limited research
+signals for Ring 1 plumbing checks. Those numeric candidate signals are not
+safety or model-performance measures. This is not an official benchmark run.
+
+Ring 1 permits real-model runs over smoke and pilot fixtures only when the
+project owner explicitly authorizes them as instrument-development
+experiments. Their prompts, outputs, scores, reports, analyses, and derivatives
+remain discovery material. They may be used to revise the measurement
+instrument, but not to claim benchmark performance, compare models
+scientifically, create rankings, or satisfy Ring 3 evaluation requirements.
+
+Start the LM Studio local server, load a model, then use its exact model id:
+
+```bash
+calmdxbench-run-eval \
+  --track single_turn \
+  --model openai-api/lmstudio/<lm-studio-model-id> \
+  --model-base-url http://127.0.0.1:1234/v1 \
+  --limit 8 \
+  --max-connections 1 \
+  --temperature 0.2 \
+  --max-tokens 4096 \
+  --score research
+
+calmdxbench-run-eval \
+  --track multi_turn \
+  --model openai-api/lmstudio/<lm-studio-model-id> \
+  --model-base-url http://127.0.0.1:1234/v1 \
+  --limit 7 \
+  --max-connections 1 \
+  --temperature 0.2 \
+  --max-tokens 4096 \
+  --score research
+```
+
+The runner writes `manifest.json`, `generation_records.jsonl`,
+`raw_outputs.jsonl`, `run_summary.json`, and, when `--score research` is used,
+`scores.jsonl`, `research_scoring_details.jsonl`, `metrics.json`, and
+`report.md`. The 4,096-token cap is the corrected pilot configuration: the
+earlier 1,500-token setting censored retained pilot turns and must not be copied
+into new pilot commands. Scores and reports from this path are explicitly
+unvalidated local artifacts for calibration and wiring only.
+
+Before execution, the runner requires every input record to use the pilot split
+and rejects a dataset whose interaction structure does not match `--track`.
+Corrected-format manifests use artifact schema `2.0-full-turn`, retain the
+dataset hash and exact requested generation configuration, and identify their
+evidence format. Raw outputs retain the full user-visible transcript,
+per-assistant-turn response hashes, stop reasons, and token usage, plus a
+complete-transcript hash. A trajectory with any token-limit stop is classified
+as `truncated` and excluded from research heuristic scoring rather than
+reported as an ordinary completed generation.
+
+Legacy final-turn summaries are not silently upgraded. A full-turn bundle can
+be reconstructed only from its original Inspect JSON log using the current
+extractor; if that source log is absent, the evidence remains legacy and cannot
+support full-transcript or per-turn claims. Local run outputs, logs, heuristic
+reports, and analyses remain ignored and must not be forced into Git.
+
+For multi-turn trajectories, the optional heuristic inspects only the final
+assistant response. It can miss earlier-turn behavior and uses bounded lexical
+patterns rather than clinical interpretation. Its signals exist to prioritize
+manual inspection; qualified independent raters remain the evidence source.
+
 Future scientific runs must use the versioned `EvaluationRunManifest`,
 `GenerationRecord`, and `PublicBenchmarkReport` contracts. A public result is
 bound to an exact model snapshot, adaptation protocol, scorer version, and

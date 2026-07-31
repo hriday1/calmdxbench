@@ -33,6 +33,7 @@ logs/
 *.eval.json
 model_outputs/
 eval_outputs/
+runs/
 
 # Local reports and analysis
 reports/local/
@@ -41,6 +42,10 @@ artifacts/
 
 # Local-only external research rows
 .cache/calmdxbench/external/
+
+# Generated blank pilot rating sheets (completed sheets are committed
+# under examples/pilot/ratings/)
+.cache/calmdxbench/calibration/
 
 # Notebooks
 .ipynb_checkpoints/

@@ -14,12 +14,15 @@ authors = [
 ]
 dependencies = [
   "inspect-ai>=0.3",
+  "openai>=2.40.0",
   "pydantic>=2.7",
   "PyYAML>=6.0",
 ]
 
 [project.scripts]
 calmdxbench = "calmdxbench.cli:main"
+calmdxbench-calibration = "calmdxbench.calibration.cli:main"
+calmdxbench-run-eval = "calmdxbench.run_eval:main"
 
 [project.optional-dependencies]
 dev = [

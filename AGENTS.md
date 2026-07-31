@@ -57,8 +57,13 @@ The project owner has authorized the following Ring 1 work:
   template, with changes recorded as design decisions.
 - Prepare contrasting candidate responses and score them with at least two
   independent raters, retaining agreement measurements.
-- Run the Inspect pipeline on pilot or smoke fixtures with mock or scripted
-  models only, for wiring verification, never for scientific claims.
+- Run the Inspect pipeline on pilot or smoke fixtures with mock, scripted, or
+  real models for instrument-development experiments. Real-model runs require
+  explicit project-owner authorization, must use only prompt-facing pilot or
+  smoke projections, retain reproducibility and raw-output artifacts locally,
+  and remain labeled unvalidated discovery material. They may inform rubric,
+  taxonomy, case-template, and reviewer-instruction revision, but never
+  benchmark claims, model rankings, or scientific performance claims.
 
 The following remains out of scope until its ring and, where noted, explicit
 project-owner sign-off:
@@ -67,8 +72,9 @@ project-owner sign-off:
   `reserve` records (Ring 2; requires owner authorization).
 - Do not import, download, adapt, or transform external datasets (requires
   separate owner authorization; see external intake below).
-- Do not implement model-provider calls or run evaluations against real
-  model providers (Ring 3).
+- Do not run official model evaluations, evaluate official splits, or publish
+  model-performance claims (Ring 3). An authorized Ring 1 real-model pilot run
+  is an instrument-development experiment, not an official evaluation run.
 
 ## Pilot Case Contract (Ring 1)
 

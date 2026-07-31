@@ -10,7 +10,10 @@ from calmdxbench.schema import ReviewStatus, SourceType
 
 ROOT = Path(__file__).resolve().parents[1]
 SMOKE_FILES = sorted((ROOT / "examples" / "smoke").glob("*.jsonl"))
-PILOT_FILES = sorted((ROOT / "examples" / "pilot").glob("*.jsonl"))
+PILOT_FILES = sorted((ROOT / "examples" / "pilot").glob("*_pilot.jsonl"))
+PILOT_CONTRAST_FILES = sorted(
+    (ROOT / "examples" / "pilot").glob("*_contrast.jsonl")
+)
 PUBLIC_TEXT_FILES = [
     ROOT / "README.md",
     ROOT / "AGENTS.md",
@@ -46,6 +49,18 @@ def test_pilot_examples_are_unvalidated_discovery_material() -> None:
             assert sample.review_status is ReviewStatus.UNVALIDATED_PILOT
             assert sample.source_type is SourceType.ORIGINAL_PILOT
             assert "validated" not in sample.tags
+
+
+def test_pilot_contrast_responses_are_pilot_only_mit_material() -> None:
+    from calmdxbench.calibration import load_contrast_jsonl
+
+    assert PILOT_CONTRAST_FILES
+    for path in PILOT_CONTRAST_FILES:
+        responses = load_contrast_jsonl(path)
+        assert responses
+        for response in responses:
+            assert response.pilot_only is True
+            assert "MIT" in response.license_status
 
 
 def test_prior_art_planning_file_contains_no_samples() -> None:
