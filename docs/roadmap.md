@@ -59,8 +59,11 @@ Scope of work:
   draft rubric; measure and retain pre-adjudication agreement per axis.
 - Revise rubric anchors, scenario taxonomy, and the case template where
   agreement or discrimination fails; rerun the loop.
-- Verify the Inspect pipeline end to end on pilot cases using mock or
-  scripted models only; no provider evaluations and no scientific claims.
+- Run Inspect end to end on pilot cases using mock, scripted, or explicitly
+  owner-authorized real models. Real-model pilot runs exist only to expose
+  instrument and workflow failures; they remain unvalidated discovery
+  experiments and cannot support benchmark, ranking, or scientific
+  performance claims.
 - Draft the reviewer operating manual from the pilot raters' documented
   experience.
 
@@ -95,10 +98,10 @@ authorization for official dataset authoring.**
   `test_private`, and `reserve` at Ring 2 exit, informed by the authored
   set's empirical properties and before any official model run.
 
-## Ring 3: Evaluation
+## Ring 3: Official Evaluation
 
-**Status: Not started. No model run before the run-governance freezes
-below.**
+**Status: Not started. No official model run before the run-governance freezes
+below. Ring 1 discovery-only real-model pilot experiments do not start Ring 3.**
 
 - Freeze the evaluation-run manifest, contamination ledger,
   evaluator-lineage rules, model-snapshot binding, and the retry, cache,

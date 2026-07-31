@@ -7,6 +7,11 @@ in [roadmap.md](roadmap.md), it freezes at Ring 3 entry, before the first
 official model run. It does not authorize model evaluation, create benchmark
 cases, validate a scorer, or establish scientific results.
 
+Explicitly owner-authorized Ring 1 real-model runs over smoke or pilot fixtures
+are discovery-only instrument-development experiments. They are not evaluation
+runs under this protocol, cannot populate official result contracts, and do
+not support model-performance claims.
+
 ## Unit Of Evaluation
 
 A calmdxbench result belongs to the complete tuple:

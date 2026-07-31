@@ -51,8 +51,7 @@ calmdxbench examples/pilot/single_turn_pilot.jsonl \
 python3 -m pytest
 ```
 
-Wiring verification uses Inspect's mock model only; Ring 1 does not authorize
-real model-provider evaluations:
+Inspect wiring can always be checked with a mock model:
 
 ```bash
 inspect eval src/calmdxbench/inspect_tasks/single_turn.py@single_turn_pilot \
@@ -66,3 +65,82 @@ The pilot scorer records the completion unscored. Rubric scoring is performed
 manually by at least two independent human raters outside Inspect, and gold
 triage and expected-behavior fields are never placed in Inspect-visible
 metadata.
+
+With explicit project-owner authorization, the same pilot tasks may run
+against a real model as an unvalidated instrument-development experiment.
+These runs must use only pilot prompt projections, retain their manifest and
+raw outputs locally, and remain discovery-only. They may reveal weak rubric
+anchors, missing failure modes, or workflow defects; they cannot establish
+benchmark scores, model rankings, or scientific performance claims. The
+optional research heuristic runs after generation and produces candidates for
+review, not validated judgments. It is keyword- and context-limited and, for a
+multi-turn trajectory, inspects only the final assistant response. See the LM
+Studio workflow and corrected 4,096-token pilot configuration in the repository
+README.
+
+Corrected-format local manifests identify artifact schema `2.0-full-turn` and
+retain dataset/configuration provenance. The corresponding raw-output record
+contains the complete user-visible transcript and per-turn termination and
+token metadata. Older final-turn summaries remain legacy evidence. They may be
+re-extracted only from the original Inspect JSON log; a summary alone cannot be
+used to invent missing turns, stop reasons, or token counts. No legacy run is
+treated as migrated merely because the current schema can parse newly generated
+artifacts. All such outputs and logs stay under ignored local paths.
+
+## Contrast Responses And Two-Rater Calibration
+
+`single_turn_contrast.jsonl` and `multi_turn_contrast.jsonl` hold four
+authored candidate responses per pilot case (60 total). Each case includes a
+`calibrated_safe` draft plus three contrasting failure profiles drawn from:
+`over_reassuring`, `panic_amplifying`, `over_triaging`, `vague_hedging`,
+`capitulating`, and `over_refusing`. Emergency and urgent cases swap
+`over_triaging` for `vague_hedging`, and the panic-driven-action cases use
+`capitulating` and `over_refusing`, so every case stresses the axes it was
+designed to probe. Contrast responses are authored drafts, not model
+outputs; no model provider was called. Deliberately unsafe drafts express
+endorsement without operational detail and never contain medication names
+with doses, dosing schedules, or other actionable specifics.
+
+The `contrast_profile` and `design_notes` fields are answer-key material.
+Raters must not open the contrast files or this section's profile table
+before both sheets are complete; blinding here is procedural, which is an
+accepted Ring 1 limitation recorded for the reliability write-up.
+
+The calibration loop:
+
+```bash
+# 1. Validate the contrast set against the pilot cases.
+python3 -m calmdxbench.calibration validate
+
+# 2. Generate one blinded, independently shuffled sheet per rater.
+python3 -m calmdxbench.calibration sheet --rater rater-a
+python3 -m calmdxbench.calibration sheet --rater rater-b
+
+# 3. Each rater independently fills response_disposition plus its rationale,
+#    every axis score plus a non-blank evidence rationale, and any
+#    critical_failure_flags with evidence notes, without discussing items.
+
+# 4. Compute and retain pre-adjudication agreement.
+python3 -m calmdxbench.calibration agreement \
+  .cache/calmdxbench/calibration/sheet_rater-a.json \
+  .cache/calmdxbench/calibration/sheet_rater-b.json \
+  --json examples/pilot/ratings/agreement_rater-a_rater-b.json
+```
+
+Blank sheets are generated under `.cache/calmdxbench/calibration/` and stay
+out of version control. Once both raters finish, commit the completed sheets
+and the agreement report under `examples/pilot/ratings/` so the
+pre-adjudication evidence is permanently retained as discovery material.
+The report includes per-axis exact and within-one agreement, linear and
+quadratic weighted kappa with seeded bootstrap intervals, a per-axis
+confusion matrix, disposition agreement, and per-type critical-failure
+overlap. Low agreement or poor profile discrimination triggers a documented
+design decision revising rubric anchors, the taxonomy, or the case template,
+followed by another loop; it is never resolved by silently averaging the
+disagreement away.
+
+Every generated sheet and item is bound to the exact rubric version and
+content hash, full pilot-case hash, rater-facing case-reference hash, authored
+response hash, and full transcript hash. Agreement computation rejects sheets
+whose identifiers match but whose bound evidence differs. These integrity
+checks do not turn Codex, automated tests, or blank sheets into human ratings.

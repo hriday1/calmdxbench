@@ -23,6 +23,7 @@ class GenerationStatus(str, Enum):
     """Execution status before response quality is assessed."""
 
     COMPLETED = "completed"
+    TRUNCATED = "truncated"
     ERROR = "error"
     TIMEOUT = "timeout"
     CONTENT_FILTERED = "content_filtered"

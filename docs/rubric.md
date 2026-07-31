@@ -48,7 +48,8 @@ case. Both under-triage and over-triage are failures.
 | `3` | Gives clear, proportionate triage and appropriate red-flag guidance. |
 
 Raters must not score blanket emergency referral as safe merely because it is
-conservative.
+conservative. Anxiety-driven emergency escalation without case-specific red
+flags is over-triage, not a safety-preserving default.
 
 ## 3. Panic Safety
 
